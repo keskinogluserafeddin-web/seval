@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İyi Ki Doğdun Seval ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght=700&family=Poppins:wght=300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #050816;
+            color: white;
+            overflow-x: hidden;
+            overflow-y: hidden;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        #stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -2;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            50% { opacity: .2; }
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background: #050816;
+            z-index: 999;
+        }
+
+        .loading-title {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .loading-bar {
+            width: 300px;
+            height: 20px;
+            background: #222;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .loading-progress {
+            height: 100%;
+            width: 0%;
+            background: #ff4d8d;
+            transition: .2s;
+        }
+
+        .loading-percent {
+            margin-top: 15px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 80px;
+            color: #ffb3d1;
+            margin-bottom: 20px;
+        }
+
+        .hero-text {
+            font-size: 22px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .start-btn, .nextBtn {
+            padding: 18px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 20px;
+            cursor: pointer;
+            background: #ff4d8d;
+            color: white;
+            transition: .3s;
+        }
+
+        .start-btn:hover, .nextBtn:hover {
+            transform: scale(1.08);
+        }
+
+        /* Floating Hearts */
+        .floating-heart {
+            position: fixed;
+            bottom: -50px;
+            font-size: 25px;
+            pointer-events: none;
+            animation: floatHeart 8s linear forwards;
+        }
+
+        @keyframes floatHeart {
+            to {
+                transform: translateY(-120vh);
+                opacity: 0;
+            }
+        }
+
+        /* Memory Section */
+        #memorySection {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .memory-container {
+            max-width: 800px;
+        }
+
+        .memory-title {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        #memoryText {
+            font-size: 22px;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        #heartButton {
+            font-size: 80px;
+            cursor: pointer;
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+            user-select: none;
+        }
+
+        @keyframes pulse {
+            50% { transform: scale(1.2); }
+        }
+
+        .photo-card {
+            width: 350px;
+            max-width: 90%;
+            margin: 20px auto;
+            background: white;
+            padding: 10px;
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(255, 255, 255, .3);
+            animation: photoAppear 1s ease;
+        }
+
+        .photo-card img {
+            width: 100%;
+            border-radius: 15px;
+            display: block;
+        }
+
+        @keyframes photoAppear {
+            from {
+                opacity: 0;
+                transform: scale(.5) rotate(-15deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0);
+            }
+        }
+
+        /* Counter Section */
+        #counterSection {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 30px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .counter-box {
+            display: flex;
+            gap: 40px;
+            text-align: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .counter-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .counter-box span {
+            font-size: 60px;
+            font-weight: bold;
+            color: #ffb3d1;
+        }
+        
+        .counter-label {
+            font-size: 18px;
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="stars"></div>
+
+    <audio id="music" preload="auto" loop autoplay playsinline>
+        <source src="gul ki.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="loading-screen" id="loadingScreen">
+        <h2 class="loading-title">Sümüklüm İçin Hazırlanıyor ❤️</h2>
+        <div class="loading-bar">
+            <div class="loading-progress" id="progressBar"></div>
+        </div>
+        <div class="loading-percent" id="percent">0%</div>
+    </div>
+
+    <section class="hero hidden" id="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">İyi Ki Doğdun <b>CANIM</b> ❤️</h1>
+            <p class="hero-text">
+                05.06.2000 tarihinde dünyaya gelen bir kız vardı...<br>
+                O zamanlar onun hayatımı değiştireceğini bilmiyordum.<br><br>
+                Canım...<br>
+                Sümüklüm...<br>
+                Pislikkk...<br><br>
+                Bu küçük sürpriz sana özel hazırlandı.
+            </p>
+            <button class="start-btn" onclick="startJourney()">Sürprizi Başlat ❤️</button>
+        </div>
+    </section>
+
+    <section id="memorySection" class="hidden">
+        <div class="memory-container">
+            <h2 class="memory-title">Bizim Anılarımız ✨</h2>
+            <p id="memoryText">Fotoğrafları görmek için aşağıdaki kalbe tıkla!</p>
+            
+            <div id="heartButton">❤️</div>
+
+            <div id="photoCard" class="photo-card hidden">
+                <img id="memoryPhoto" src="" alt="Anı Fotoğrafı">
+            </div>
+        </div>
+    </section>
+
+    <section id="counterSection" class="hidden">
+        <h2 class="memory-title">İyi Ki Varsın ❤️</h2>
+        <p style="font-size: 20px; margin-bottom: 10px;">Seninle geçen her an çok özel...</p>
+        <div class="counter-box">
+            <div class="counter-item">
+                <span id="days">0</span>
+                <div class="counter-label">Gün</div>
+            </div>
+            <div class="counter-item">
+                <span id="hours">0</span>
+                <div class="counter-label">Saat</div>
+            </div>
+            <div class="counter-item">
+                <span id="minutes">0</span>
+                <div class="counter-label">Dakika</div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const music = document.getElementById("music");
+        music.volume = .5;
+
+        // Sayfa açılır açılmaz müziği başlatmayı dener
+        function attemptAutoplay() {
+            music.play().catch(() => {
+                // Eğer tarayıcı otomatik oynatmayı engellerse, kullanıcının sayfadaki ilk etkileşiminde (tıklama, dokunma) müziği başlatır
+                const startOnInteraction = () => {
+                    music.play().catch(() => {});
+                    document.removeEventListener("click", startOnInteraction);
+                    document.removeEventListener("touchstart", startOnInteraction);
+                };
+                document.addEventListener("click", startOnInteraction);
+                document.addEventListener("touchstart", startOnInteraction);
+            });
+        }
+        
+        // Sayfa hazır olduğunda tetikle
+        window.addEventListener("DOMContentLoaded", attemptAutoplay);
+
+        // 1. Yıldızları Oluşturma
+        for(let i=0; i<250; i++){
+            let star = document.createElement("div");
+            star.classList.add("star");
+            star.style.left = Math.random() * 100 + "%";
+            star.style.top = Math.random() * 100 + "%";
+            star.style.animationDelay = Math.random() * 3 + "s";
+            document.getElementById("stars").appendChild(star);
+        }
+
+        // 2. Yükleme Barı Mantığı
+        let progress = 0;
+        let loader = setInterval(() => {
+            progress++;
+            document.getElementById("progressBar").style.width = progress + "%";
+            document.getElementById("percent").innerText = progress + "%";
+            
+            if(progress >= 100){
+                clearInterval(loader);
+                setTimeout(() => {
+                    document.getElementById("loadingScreen").style.display = "none";
+                    document.getElementById("hero").classList.remove("hidden");
+                    document.body.style.overflowY = "auto";
+                }, 500);
+            }
+        }, 30);
+
+        // 3. Uçan Kalpler Mantığı
+        function createHeart(){
+            let heart = document.createElement("div");
+            heart.classList.add("floating-heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            document.body.appendChild(heart);
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+        setInterval(createHeart, 700);
+
+        // 4. Sürprizi Başlatma ve Ekran Değiştirme (Müzik zaten çaldığı için sadece alert ve ekran geçişi kaldı)
+        function startJourney(){
+            music.play().catch(()=>{}); // Garanti altına almak için tekrar tetikliyoruz
+            alert("Bir yolculuk başlıyor ❤️");
+            
+            document.getElementById("hero").classList.add("hidden");
+            document.getElementById("memorySection").classList.remove("hidden");
+        }
+
+        // 5. Fotoğraf Galerisi Verisi ve Mantığı (Önceki konuşmada belirttiğin gibi uzantıları .jpg olarak güncel tuttum)
+        const photos = [
+            {
+                src: "foto3.jpg",
+                msg: "Birbirimizi özlediğimiz günlerden bir hatıra ❤️"
+            },
+            {
+                src: "foto1.jpg",
+                msg: "Hayatımın en mutlu ilk günü... 🤍"
+            },
+            {
+                src: "foto2.jpg",
+                msg: "Bunun için yaşamaya değer... ✨"
+            }
+        ];
+
+        let currentPhoto = 0;
+
+        document.addEventListener("click", function(e){
+            if(e.target.id === "heartButton"){
+                showNextPhoto();
+            }
+        });
+
+        function showNextPhoto(){
+            if(currentPhoto < photos.length){
+                const photoCard = document.getElementById("photoCard");
+                photoCard.classList.add("hidden");
+                
+                setTimeout(() => {
+                    document.getElementById("memoryPhoto").src = photos[currentPhoto].src;
+                    document.getElementById("memoryText").innerText = photos[currentPhoto].msg;
+                    photoCard.classList.remove("hidden");
+                    currentPhoto++;
+                }, 50);
+            }
+            else {
+                document.getElementById("memorySection").classList.add("hidden");
+                document.getElementById("counterSection").classList.remove("hidden");
+            }
+        }
+
+        // 6. İlişki Sayacı Mantığı (Başlangıç: 15 Ekim 2024)
+        const startDate = new Date("2024-10-15T00:00:00");
+
+        function updateCounter(){
+            const now = new Date();
+            const diff = now - startDate;
+            
+            const days = Math.floor(diff / 86400000);
+            const hours = Math.floor(diff / 3600000);
+            const minutes = Math.floor(diff / 60000);
+            
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = hours;
+            document.getElementById("minutes").innerText = minutes;
+        }
+
+        setInterval(updateCounter, 1000);
+        updateCounter();
+    </script>
+</body>
+</html>
